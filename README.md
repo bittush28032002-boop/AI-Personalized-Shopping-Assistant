@@ -60,6 +60,25 @@ chmod +x scripts/security-scan.sh
 ./scripts/security-scan.sh
 ```
 
+## 🛠️ Infrastructure Automation
+To simplify the setup of the entire environment (Git, Docker, Kubernetes, Helm, ArgoCD, Prometheus, and Grafana), use the provided automation script:
+
+```bash
+# Make the script executable
+chmod +x scripts/setup-infra.sh
+
+# Run the setup (requires sudo for some tools)
+./scripts/setup-infra.sh
+```
+
+This script will:
+1.  Install **Git** and **Docker**.
+2.  Install **Kubectl** and **Kind**.
+3.  Create a local Kubernetes cluster named `ai-shop`.
+4.  Install **Helm**.
+5.  Deploy **ArgoCD** into the `argocd` namespace.
+6.  Deploy **Prometheus** and **Grafana** into the `monitoring` namespace using the `kube-prometheus-stack` Helm chart.
+
 ### 4. GitOps Deployment (ArgoCD)
 1. Push your code to a Git repository.
 2. Create an ArgoCD Application:
@@ -74,6 +93,12 @@ argocd app create ai-shop \
 ### 5. Monitoring
 - **Prometheus**: Scrapes `/metrics` endpoint from the Express server.
 - **Grafana**: Dashboard imported from `monitoring/grafana-dashboard.json`.
+
+## 📖 API Documentation
+Formal API documentation is available in the `swagger.yaml` file. You can view it using any OpenAPI viewer (like Swagger UI or Redoc).
+
+- **Health Check**: `GET /api/health`
+- **Metrics**: `GET /metrics`
 
 ## 🤖 CI/CD Pipeline (GitHub Actions)
 
